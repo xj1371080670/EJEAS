@@ -1,0 +1,63 @@
+# Lead scoring rubric -- aligned with BRIEFING.md section 3.
+# All weights sum to 100. Adjust freely.
+
+weights:
+  product_fit: 30
+  volume_capacity: 25
+  legitimacy: 25
+  market_match: 10
+  language_fit: 10
+
+# product_fit thresholds (keyword -> points)
+product_fit:
+  motorcycle_intercom: 30   # exact category
+  motorcycle_accessory: 20  # related category
+  ski_outdoor: 15           # adjacent
+  other: 0
+
+# volume_capacity by eBay feedback score
+volume_capacity:
+  - { min: 10000, points: 25 }
+  - { min: 1000,  points: 20 }
+  - { min: 100,   points: 10 }
+  - { min: 0,     points: 5 }
+
+# legitimacy by data resolution
+legitimacy:
+  vat_validated_and_company_found: 25
+  company_found_only: 15
+  ebay_seller_only: 5
+  none: 0
+
+# market_match by country
+market_match:
+  DE: 10
+  GB: 10
+  AT: 5   # Austria - DE-speaking
+  CH: 5   # Switzerland
+  FR: 5
+  IT: 5
+  ES: 5
+  NL: 5
+  PL: 5
+  default_eu: 5
+  other: 0
+
+# language_fit (cross-border dept ownership rule)
+language_fit:
+  chinese_seller_in_eu: 10   # Chinese owner with EU entity
+  chinese_speaker_likely: 8
+  local_european: 5
+  unknown: 3
+
+# Penalties (subtract after sum)
+penalties:
+  sells_competitor_same_sku: -20
+  feedback_below_95_pct: -10
+  no_company_resolved: -15
+
+# Tier cutoffs
+tiers:
+  A: 80
+  B: 60
+  # below B = C
