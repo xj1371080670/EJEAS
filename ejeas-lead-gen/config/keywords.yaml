@@ -1,0 +1,45 @@
+# Search keywords for each marketplace + product category.
+# Used by ebay_client to discover seller candidates.
+# Add / remove freely. Each keyword runs a separate search call.
+
+ebay:
+  # eBay marketplace IDs:
+  # https://developer.ebay.com/api-docs/buy/static/ref-marketplace-supported.html
+  EBAY_DE:
+    motorcycle_intercom:
+      - "motorrad headset intercom"
+      - "motorrad gegensprechanlage"
+      - "helm bluetooth intercom"
+      - "motorradhelm kommunikation"
+      - "mesh intercom motorrad"
+      - "Cardo Sena intercom"   # competitors -> sellers know category
+    ski_intercom:
+      - "ski helm intercom"
+      - "ski headset bluetooth"
+    referee_intercom:
+      - "schiedsrichter funk headset"
+      - "fußball schiedsrichter kommunikation"
+  EBAY_GB:
+    motorcycle_intercom:
+      - "motorcycle helmet intercom"
+      - "bluetooth motorbike intercom"
+      - "mesh motorcycle intercom"
+      - "Cardo Sena Lexin intercom"
+      - "biker helmet bluetooth"
+    ski_intercom:
+      - "ski helmet intercom"
+      - "snowboard bluetooth headset"
+    referee_intercom:
+      - "referee headset football"
+      - "referee communication system"
+
+# eBay category IDs (optional filter):
+# 35190 = Vehicle Electronics & GPS > Two-Way Radios
+# 26392 = Sporting Goods > Cycling > Helmets
+ebay_category_filter:
+  motorcycle_intercom: ""   # empty = no filter, use keyword only
+  ski_intercom: ""
+  referee_intercom: ""
+
+# How many items to fetch per keyword (max 200 per call).
+items_per_keyword: 100
